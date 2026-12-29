@@ -2,23 +2,25 @@ from typing import Any, Dict
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
-from langchain.chat_models import init_chat_model
 from langchain.messages import ToolMessage
 from langchain.tools import tool
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from langchain_pinecone import PineconeVectorStore
-from langchain_openai import OpenAIEmbeddings
 
 load_dotenv()
 
 # Initialize embeddings (same as ingestion.py)
-embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
+embeddings = GoogleGenerativeAIEmbeddings(
+    model="gemini-embedding-2-preview",
+    output_dimensionality=1536,
+)
 
 #Initialize vector store
 vectorstore = PineconeVectorStore(
-    index_name="langchain-docs", embedding=embeddings
+    index_name="langchain-docs-google", embedding=embeddings
 )
 # Initialize chat model
-model = init_chat_model("gpt-6.2-sol", model_provider="openai")
+model = ChatGoogleGenerativeAI(model="gemini-helium")
 
 
 @tool(response_format="content_and_artifact")

@@ -14,7 +14,7 @@ def _format_sources(context_docs: List[Any]) -> List[str]:
 
 
 st.set_page_config(page_title="LangChain Documentation Helper", layout="centered")
-st.title("LangChain Documentation Helper")
+st.title("LangChain Documentation Yurii Helper")
 
 with st.sidebar:
     st.subheader("Session")
@@ -27,7 +27,7 @@ if "messages" not in st.session_state:
         {
             "role": "assistant",
             "content": "Ask me anything about LangChain docs. I’ll retrieve relevant context and cite sources.",
-            "sources": [],
+            "sources": ["https://docs.langchain.com/docs/", "www.anthropic.com"]
         }
     ]
 
